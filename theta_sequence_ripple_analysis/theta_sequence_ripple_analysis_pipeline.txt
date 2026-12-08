@@ -1,0 +1,32 @@
+Theta sequence pipeline: theta-sequence data and quantification
+===============================================================
+
+theta_sequence_analysis.m builds and quantifies the theta-sequence data for Figures 2 and
+3 and Supplementary Fig. 7, for both decoders (history_dependent = 1, with the
+position-transition prior; 0, memoryless). It first runs, for each session:
+  analyze_thetacycle                                         -> Analyze_Theta_Cycle_Broad
+  generate_ThetaCycle_Decode_Info_dHPC2                      -> ThetaCycle_Decode_Info_dHPC2
+  generate_ThetaCycle_Decode_Info_dHPC2_noPositionTransition -> ThetaCycle_Decode_Info_dHPC2_noPositionTransition
+
+detect_ripples_paper is not called by theta_sequence_analysis. It regenerates the basic
+dataset Ripple_Events_PAPER5 (as Ripple_Events_PAPER5_reproduce) and needs
+Analyze_Theta_Cycle_Broad, so run it per session after analyze_thetacycle.
+
+Inputs (per session)
+  Basic datasets: Position_Data_Maze, Ripple_Events_PAPER5, new_reward_center_in_out,
+    Arm_Visit_Confirmed, InOutBound_Behavior_Analysis, HPC_Layer_Channel_LFP,
+    CSD_LFP_Visualization.
+  Built elsewhere: theta_delta_LFP_HPC (figure_1_spectrum_HPC_layer_trial_sleep) and
+    sorted_spike_decoding_8arm_dHPC with its _noPositionTransition version
+    (spike_decoding_analysis).
+  Also: SessionSummary_behavior_states_efficient, SessionSet16.
+
+Outputs
+  theta_trough_trough_2_v4 and theta_trough_trough_2_noPositionTransition_v4 (per
+  session); Figure_3_2026_review_data_hd_0_v2 and _hd_1_v2, and
+  Figure_3_2026_review_data_ThetaSeq_Quant_hd0/hd1_* (processed_data_dir).
+Requires: Statistics, Image Processing and Signal Processing toolboxes.
+
+Run (after spike_decoding_analysis and figure_1_spectrum_HPC_layer_trial_sleep)
+---
+  theta_sequence_analysis

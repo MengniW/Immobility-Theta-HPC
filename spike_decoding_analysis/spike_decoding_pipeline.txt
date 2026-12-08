@@ -1,0 +1,15 @@
+Spike decoding pipeline: Bayesian position decoding by two methods
+==================================================================
+
+spike_decoding_two_methods.m runs 8-arm Bayesian position decoding for all 16 sessions,
+in two ways:
+  - with a position-transition prior (history-dependent): BAYESIAN_DECODING_8ARM1D_Continuous
+  - without it (memoryless): BAYESIAN_DECODING_8ARM1D_Continuous_noPositionTransition
+Place fields come from CALCULATE_PLACE_FIELDS_8ARMS_NPX.
+
+Inputs (per session): Position_Data_Maze, Spike_Data, LFP_CSD, SessionSet16.
+Requires: Statistics, Image Processing and Signal Processing toolboxes.
+
+Run
+---
+  spike_decoding_two_methods   % steps 1-5 run in order
