@@ -193,27 +193,6 @@ Third-party code included here is listed in `THIRD_PARTY_NOTICES.md`.
 `LFP_CSD` datasets. Reading raw Neuralynx (`.ncs`, `.nev`, `.nvt`) or SpikeGLX (`.bin`) files and
 spike sorting (Kilosort/Phy) are not part of this repository.
 
-## Statistics and reproducibility
-
-Shuffle and permutation statistics are computed **without a fixed random seed**, so each run
-draws new surrogates. Reported p-values come from one run; re-running reproduces them within
-Monte Carlo error rather than exactly. The reported trends do not change, although a value near
-a significance threshold can fall on either side of it.
-
-The exception is Extended Data Fig. 8b, whose shuffle uses a fixed seed (`rng('default')`), so it
-reproduces exactly.
-
-The unseeded draws that affect a reported value are in six places:
-
-| Where                                                                                  | What comes from the draw                                                                                            |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `generate_Figure_2_cycle`                                                              | Figure 2f, the CSD-vs-immobility surrogate correlations                                                             |
-| `Figure4_future_prediction_data_final`                                                 | the next-arm shuffle behind Figure 4a, and the reward-zone null Extended Data Fig. 8 reads from its cache           |
-| `generate_ExtendedDataFig_10_d_nextshuffle`                                            | Extended Data Fig. 10d                                                                                              |
-| `theta_sequence_analysis` (100 draws per session × zone × behavior × window)           | `SESSION_LINESWEEP_P` and `SESSION_QUAD_IDX_P` in `Figure_3_2026_review_data_ThetaSeq_Quant_hd<hd>_meanseqtype1_v2` |
-| `spike_subsample_decoding` (5 draws per session × location × behavior)                 | every `subsampled_*` column of Extended Data Fig. 5b–5e, and the subsampled series of 5a                            |
-| `generate_ExtendedDataFig_9` (one matched control per CA1 ripple)                      | the `Matched` blocks of Extended Data Fig. 9                                                                        |
-
 ## Data availability
 
 The raw electrophysiology recordings and the processed per-session `.mat` datasets
