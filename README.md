@@ -11,10 +11,6 @@ and includes the scripts that build those datasets. Scripts and outputs are name
 published figure numbers: Figures 1–4, Extended Data Figs. 1–10 and Supplementary Figs. 1–8
 (see _Figure map_).
 
-Apart from Chronux and FMAToolbox (each needed by one script; see _Requirements_), all functions
-the scripts call are in `helper_function/`, and all file paths are set in `setup_paths.m`. The
-session datasets are not included (see _Data availability_).
-
 ## Quick start
 
 1. **Edit `setup_paths.m`**: set the paths in the _User configuration_ sections.
