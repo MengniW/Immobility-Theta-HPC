@@ -1,0 +1,30 @@
+# Large/generated MATLAB data and outputs
+*.mat
+!helper_function/slanCM_Data.mat
+*.fig
+*.eps
+*.svg
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+
+# Video/raw media outputs
+*.avi
+*.mp4
+*.mpg
+*.mpeg
+
+# Tables, logs, and generated text outputs
+*.xlsx
+*.csv
+*_stats.txt
+
+# MATLAB/editor temporary files
+*.asv
+*.m~
+
+# OS metadata
+.DS_Store
+Thumbs.db

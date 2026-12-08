@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+type: software
+title: "Immobility-Theta-HPC: code for 'Mental exploration of future choices during immobility theta oscillations'"
+authors:
+  - family-names: Wang
+    given-names: Mengni
+repository-code: "https://github.com/MengniW/Immobility-Theta-HPC"
+version: 1.0.0
+date-released: 2026-12-08
+license: MIT
+preferred-citation:
+  type: article
+  title: "Mental exploration of future choices during immobility theta oscillations"
+  authors:
+    - family-names: Wang
+      given-names: Mengni
+    - family-names: Yuan
+      given-names: Li
+    - family-names: Leutgeb
+      given-names: Stefan
+    - family-names: Leutgeb
+      given-names: Jill K.
+  journal: "Nature Neuroscience"
+  year: 2026
+  doi: "10.1038/s41593-026-02563-y"

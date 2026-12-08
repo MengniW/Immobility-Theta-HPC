@@ -1,0 +1,7 @@
+# Normalize line endings: store and check out LF everywhere, on every platform.
+# Without this, Git on Windows rewrites LF to CRLF in the working copy.
+* text=auto eol=lf
+
+# Binary / not line-ending-converted
+*.mat binary
+*.ipynb -text

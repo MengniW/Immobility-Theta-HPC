@@ -1,0 +1,34 @@
+Figure 2 pipeline: theta activity by behavior
+=============================================
+
+Two independent scripts:
+
+  generate_Figure_2_cycle.m   Panels 2a-2g: theta-cycle LFP/CSD and cycle properties by
+                              behavior (6 behaviors for LFP/CSD; 8 for cycle properties,
+                              with running split into 3 velocity groups). Kruskal-Wallis
+                              and paired signed-rank tests; CSD shuffle against immobility.
+  generate_Figure_2_neuron.m  Panels 2h-2l: theta-phase firing of single units by behavior
+                              (6 behaviors): modulation index, peak phase and rate, phase
+                              locking, per cell type.
+
+Each script builds its cache on the first run and loads it afterwards.
+
+Inputs (per session)
+  theta_trough_trough_2_v4, Analyze_Theta_Cycle_Broad (from theta_sequence_ripple_analysis)
+  Spike_Data_decode_trial_sleepbox (neuron script only)
+  SessionSummary_behavior_states_efficient, SessionSet16
+
+Outputs
+  cycle : Figure2_theta_quantification_review_v3 (and _checkpoint),
+          Figure_2_theta_statistics, Figure_2_theta_CSD.fig,
+          Figure_2_theta_properties.fig, Figure_2_signrank_summary.txt
+  neuron: Decode_Spike_review_v4 (per session), Figure2_neuron_review_v4,
+          Figure_2_neuron.fig, Figure_2_neuron_stats.txt
+  Source Data (data_excel_dir): Figure_2a.csv to Figure_2l.csv, and Figure_2f_shuffle.csv
+
+Requires: Statistics and Signal Processing toolboxes.
+
+Run (after theta_sequence_ripple_analysis)
+---
+  generate_Figure_2_cycle
+  generate_Figure_2_neuron

@@ -1,0 +1,48 @@
+Figure 3 pipeline: theta sequences by behavior and maze zone
+============================================================
+
+Three independent scripts, all on the history-dependent decoder (history_dependent = 1):
+
+  generate_Figure_3.m               Panels 3b, 3d, 3e, 3g, 3h: decoded maze distance by
+                                    behavior at reward, center and on the arms (one-way
+                                    ANOVA; signed-rank tests against immobility), and
+                                    theta-sequence heatmaps with LFP and spikes.
+  generate_Figure_3ac.m             Panels 3a, 3c: decoding examples (rat 1150,
+                                    [3703.5 3706.5] s; rat 1143, [8332.65 8335.65] s)
+                                    with LFP, CSD, posterior and velocity.
+  generate_Figure_3f_behave_time.m  Panel 3f: total and theta duration per visit for 15
+                                    behavior x zone conditions.
+
+Supplementary Fig. 7 shows the same analyses for the memoryless decoder
+(generate_SupplementaryFig_7.m in the repository root).
+
+generate_Figure_3f_behave_time builds its cache on the first run and loads it
+afterwards; the other two scripts load existing data.
+
+Inputs
+  generate_Figure_3:   Figure_3_2026_review_data_ThetaSeq_Quant_hd1_meanseqtype<mst>_v2 and
+                       Figure_3_2026_review_data_hd_1_v2 (from theta_sequence_analysis)
+  generate_Figure_3ac: decode_example_local_10 and decode_example_12 (built by
+                       generate_SupplementaryFig_6(10) and generate_SupplementaryFig_6(12))
+  generate_Figure_3f_behave_time (per session): ThetaCycle_Decode_Info_dHPC2,
+                       Analyze_Theta_Cycle_Broad (from theta_sequence_ripple_analysis),
+                       new_reward_center_in_out, Position_Data_Maze, Ripple_Events_PAPER5,
+                       SessionSummary_behavior_states_efficient
+  All: SessionSet16
+
+Outputs
+  Figures: Figure3_MazeDistance_deseq_historydepend_1.fig,
+           Figure3_ThetaSeqRep_v3_historydepend_1.fig, Figure_3a_decode_example.fig,
+           Figure_3c_decode_example.fig, figure_3_behave_time.fig
+  Cache:   Figure3f_behave_time_review_hd1_v1.mat
+  Source Data (data_excel_dir): 3a and 3c (parts _lfp_csd, _decode, _position);
+           3b, 3d and 3e (_heatmap, _LFP_spikes, _minimum_density); Figure_3f.csv;
+           Figure_3g.csv; 3h (_reward, _center, _arm)
+
+Requires: Statistics, Image Processing and Signal Processing toolboxes.
+
+Run (after theta_sequence_ripple_analysis)
+---
+  generate_Figure_3
+  generate_Figure_3ac
+  generate_Figure_3f_behave_time

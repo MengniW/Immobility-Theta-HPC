@@ -1,0 +1,45 @@
+Figure 1 pipeline
+=================
+
+Panels 1a (schematic) and 1b (histology) have no script.
+
+Basic datasets
+--------------
+Per session : HPC_Layer_Channel_LFP, LFP_CSD, CSD_LFP_Visualization,
+              Position_Data_Raw, Position_Data_Maze.
+All sessions: SessionSummary_behavior_states_efficient.
+Index       : SessionSet16.
+
+Branch A - Figure 1c, 1e (spectra and theta/delta ratio, 16 sessions)
+--------------------------------------------------------------------
+#  Script                                     Uses (basic datasets in capitals)             Produces
+1  figure_1_spectrum_HPC_layer_trial_sleep.m  HPC_LAYER_CHANNEL_LFP,                        theta_delta_LFP_HPC,
+                                              POSITION_DATA_MAZE/RAW                        spectrum_HPC_layer_trial_sleep_2s
+2  figure_1_sleep_analysis.m (part 1 only)    spectrum_..._2s, theta_delta_LFP_HPC,         Rem_SW_sleep_analysis_2s
+                                              HPC_LAYER_CHANNEL_LFP, CSD_LFP_VISUALIZATION
+3  generate_Figure_1ce.m                      HPC_LAYER_CHANNEL_LFP, theta_delta_LFP_HPC,   Figure 1c, Figure 1e,
+                                              Rem_SW_sleep_analysis_2s, SESSIONSUMMARY      cache Figure1_Jan25_review_v2,
+                                                                                            Figure_1c.csv, Figure_1e.csv
+
+Branch B - Figure 1d (immobile theta on the maze, session 10)
+------------------------------------------------------------
+4  generate_Figure_1d.m   HPC_LAYER_CHANNEL_LFP, CSD_LFP_VISUALIZATION,   Figure 1d,
+                          POSITION_DATA_MAZE                              cache immobile_theta_lfp_example_10_sync_layer,
+                                                                          Figure_1d_lfp_csd.csv, Figure_1d_position.csv
+
+Branch C - Figure 1f (slow-wave sleep in the sleep box, session 10)
+------------------------------------------------------------------
+5  generate_Figure_1f.m   HPC_LAYER_CHANNEL_LFP, CSD_LFP_VISUALIZATION,   Figure 1f (6.5 s overview and two SWR
+                          POSITION_DATA_RAW                               zooms; Figure1_sws_swr_sync_layer),
+                                                                          Figure_1f_lfp_csd.csv, Figure_1f_position.csv
+
+Notes
+-----
+- Branch A needs steps 1-2 first; branches B and C run on their own.
+- Step 1 needs Chronux (mtspectrumsegc), which is not included.
+- The SWS example windows picked in part 2 of figure_1_sleep_analysis
+  (SlowWaveSleep_Example) are for Supplementary Fig. 1; branch C sets its own window.
+- Figures go to figures_dir, Source Data to data_excel_dir and caches to
+  processed_data_dir (the generate_Figure_1d cache goes to session_index_dir).
+- 1d and 1f write two Source Data files each: LFP/CSD at 625 Hz and position at the
+  ~30 Hz video rate, each with its own time_s.

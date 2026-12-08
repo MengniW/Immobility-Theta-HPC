@@ -1,0 +1,54 @@
+Extended Data Fig. 10 pipeline: replay types of awake SWRs
+==========================================================
+
+Classifies each awake CA1 SWR by replay type (continuous, fragmented, stationary) and
+analyzes decoded distance and next-arm coding by type. The classification runs in
+Python (Denovellis et al. 2021, eLife 10:e64505); MATLAB prepares its input and reads
+its output.
+
+Scripts, in order:
+
+  ExtendedDataFig_10_data_preparation.m
+      Per session, bins dHPC spikes and position in 2 ms bins (split at recording gaps)
+      and stores each SWR's start and stop bins; saves prepped_session_<in>.mat in
+      replay_dir.
+  ExtendedDataFig_10_SWR_Classification.ipynb (Python)
+      Reads prepped_session_*.mat, runs the state-space classification and writes
+      session_XX_replay_types.csv and all_sessions_replay_types.csv
+      (setup_paths().replay_types_csv_path). Needs Python 3.10 with numpy, pandas, h5py,
+      matplotlib and replay_trajectory_classification (not included).
+  generate_ExtendedDataFig_10_ab_SWR_type.m
+      Panel a and panel b (pie, SWR power and duration). Labels each SWR by the 0.80
+      threshold rule (a) and by winner-take-all (b), adds the labels to rippleall from
+      the Figure 4 data, and saves Reviewer2_point8<suffix>_replaytype.mat for c and d.
+  generate_ExtendedDataFig_10_c_distance.m
+      Panel c and the occurrence rate in panel b (per decoding event, behaviors 1-3,
+      two-way ANOVA). Cache: Reviewer_2_point_4_distance_v2<suffix>.
+  generate_ExtendedDataFig_10_d_nextshuffle.m
+      Panel d: next-arm shuffle test by replay type (immobility and micromovements, rat
+      at reward, one-sided t-tests; violins of 500 shuffle draws). Cache:
+      Reviewer_2_point_4_nextshuffle<suffix> (the shuffle is unseeded).
+
+history_dependent = 1 in all scripts (<suffix> = _history_dependent). The caches of c
+and d are built on the first run.
+
+Inputs: Position_Data_Maze, Ripple_Events_PAPER5, Spike_Data_decode_trial_sleepbox,
+  new_reward_center_in_out, ThetaCycle_Decode_Info_dHPC2 (from
+  theta_sequence_ripple_analysis), SessionSummary_behavior_states_efficient,
+  figure4_future_prediction_data_final<suffix> (from Figure4_future_prediction_data_final),
+  the replay-type CSV, SessionSet16.
+Outputs: the files above, ExtendedDataFig_10_ab_replaytype<suffix>.fig,
+  ExtendedDataFig_10_c_distance<suffix>.fig,
+  ExtendedDataFig_10_d_next_arm_shuffle_violin<suffix>.fig, and Source Data: 10a
+  (_counts, _cutoff), 10b (_counts and _power_duration from ab, _occurrence_rate from
+  c), 10c (_mean_distance, _reward, _center), ExtendedDataFig_10d.csv.
+Requires: Statistics toolbox.
+
+Run (after Figure4_future_prediction_data_final)
+---
+  ExtendedDataFig_10_data_preparation
+  % run ExtendedDataFig_10_SWR_Classification.ipynb in Python
+  generate_ExtendedDataFig_10_ab_SWR_type
+  generate_ExtendedDataFig_10_c_distance
+  generate_ExtendedDataFig_10_d_nextshuffle
+  source_data_bundle('ED10')   % Source_Data_Extended_Data_Figure_10.xlsx

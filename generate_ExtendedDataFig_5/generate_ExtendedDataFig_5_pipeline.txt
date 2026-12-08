@@ -1,0 +1,42 @@
+Extended Data Fig. 5 pipeline: spike-count subsampling control
+==============================================================
+
+Tests whether the decoding differences between behaviors are explained by different
+spike counts: the original decoding is compared with spike-count-matched subsamples,
+per maze location (reward, center, inbound, outbound) and behavior.
+
+  spike_subsample_decoding.m    For each session, decodes each (location x behavior)
+                                condition and 5 spike-count-matched subsamples, and saves
+                                Reviewer2_point1_subsample_simplify<suffix>_<in>. Slow;
+                                run once per decoder setting.
+  generate_ExtendedDataFig_5.m  Combines the 16 sessions into
+                                Reviewer2_simplify_v2_aggregates<suffix> (built on the
+                                first run), plots the distance distributions and four
+                                summary measures (original vs subsampled), and writes the
+                                signed-rank statistics (.txt) and Source Data for panels a-e.
+
+<suffix> is _historydepend_1 (history-dependent) or _historydepend_0 (history-
+independent), set by history_dependent in spike_subsample_decoding.m. The figure uses
+_historydepend_1.
+
+Panels: subplots 1-3 are 5a (reward, center, arm), subplot 5 is 5b, subplot 4 is 5c,
+subplot 6 is 5d and subplot 7 is 5e.
+
+The subsampling is not seeded (each spike is kept with probability subsampleRatio, 5
+times per session, location and behavior), so the subsampled values vary slightly
+between runs; the conclusions do not change.
+
+Inputs (per session): ThetaCycle_Decode_Info_dHPC2 and theta_trough_trough_2_v4 (and
+  their _noPositionTransition versions; from theta_sequence_ripple_analysis),
+  Position_Data_Maze, Spike_Data_decode_trial_sleepbox, Field_Data_trial_sleepbox,
+  SessionSummary_behavior_states_efficient, SessionSet16.
+Outputs: the caches above, ExtendedDataFig_5_subsample_spike<suffix>.fig,
+  ExtendedDataFig_5_subsample_spike<suffix>_stats.txt, and Source Data
+  ExtendedDataFig_5a_{reward,center,arm}.csv and ExtendedDataFig_5b.csv to
+  ExtendedDataFig_5e.csv.
+Requires: Statistics toolbox.
+
+Run (after theta_sequence_ripple_analysis)
+---
+  spike_subsample_decoding
+  generate_ExtendedDataFig_5

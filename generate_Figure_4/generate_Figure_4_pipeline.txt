@@ -1,0 +1,51 @@
+Figure 4 pipeline: future coding during theta and SWRs (Figure 4, Supplementary Fig. 8)
+=======================================================================================
+
+All on the history-dependent decoder (history_dependent = 1; file names end in
+_history_dependent).
+
+Data script (run first)
+  Figure4_future_prediction_data_final.m -> figure4_future_prediction_data_final
+      Per-visit decoded arm probabilities for theta, non-theta non-SWR and SWR decoding
+      windows, by behavior and maze zone, with the arm shuffles (unseeded) and per-visit
+      durations.
+
+Figure scripts (independent)
+  generate_Figure4_ab_SupplementaryFig8.m  4a: next-arm coding against the arm shuffle
+                                           (violins of 500 shuffle draws, mean and SD);
+                                           4b: reward vs center correlation (next arm);
+                                           Supplementary Fig. 8: time, window and visit
+                                           counts.
+  generate_Figure4_cd_ripple.m             4c: CA1 SWRs by maze zone (the example trace
+                                           in 4c has no script); 4d: decoded distance, SWR
+                                           vs theta, at reward and center. Builds its own
+                                           cache, ripple_analysis_review_v2, which Extended
+                                           Data Fig. 9 also uses.
+  generate_Figure4_ef_duration.m           4e: center and 4f: remote-reward coding
+                                           probability, theta vs SWR.
+
+Inputs (per session)
+  ThetaCycle_Decode_Info_dHPC2, Analyze_Theta_Cycle_Broad (from
+  theta_sequence_ripple_analysis), new_reward_center_in_out, Position_Data_Maze,
+  Ripple_Events_PAPER5, SessionSummary_behavior_states_efficient, SessionSet16.
+  generate_Figure4_cd_ripple also loads Figure_3_2026_review_data_hd_1_v2.
+
+Outputs
+  Caches:  figure4_future_prediction_data_final, ripple_analysis_review_v2
+  Figures: figure4a_shuffle_next_arm_violin.fig, Figure4b_reward_center_corr.fig,
+           SupplementaryFig_8_pct_time_window_count.fig,
+           SupplementaryFig_8_pk_behave_valid_count.fig, Figure4_cd_ripple_analysis.fig,
+           Figure4_ef_center_remote_coding.fig
+  Source Data (data_excel_dir): Figure_4a.csv to Figure_4f.csv (4d as _reward and
+           _center), SupplementaryFig_8a.csv, SupplementaryFig_8b.csv
+
+Requires: Statistics and Signal Processing toolboxes.
+
+Run (after theta_sequence_ripple_analysis)
+---
+  Figure4_future_prediction_data_final
+  generate_Figure4_ab_SupplementaryFig8
+  generate_Figure4_cd_ripple
+  generate_Figure4_ef_duration
+  source_data_bundle(4)        % Source_Data_Figure_4.xlsx
+  source_data_bundle('Supp')   % Supplementary_Data_1.xlsx (includes Supplementary Fig. 8)

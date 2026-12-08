@@ -1,0 +1,36 @@
+Behavior classification from video
+==================================
+
+Turns maze video and SLEAP body-part labels into the behavior-state dataset
+SessionSummary_behavior_states_efficient.mat (running, immobility, rear_like, head_scan,
+in_place_turn, mini_movement, unlabeled) for all 16 sessions.
+
+Scripts
+-------
+video_behavior_analysis.m            Main script; the only one run directly.
+convert_mpg_range_to_mp4.m           Cuts the maze trials from the raw Neuralynx VT1.mpg
+                                     into one .mp4 per session (input for SLEAP). Step 1.
+compute_behavior_states_efficient.m  Classifies behavior states and bouts from the SLEAP
+                                     keypoint .csv. Step 3, before and after the time
+                                     alignment.
+align_video_position_by_trial.m      Refines the video-to-tracker time alignment per
+                                     trial. Step 3.
+generate_behavior_summary_v2.m       Combines the sessions (coverage, state proportions,
+                                     overlap) into SessionSummary. End of step 3.
+
+Steps
+-----
+1) video_behavior_analysis.m, step 1: one .mp4 per session from VT1.mpg; saves
+   video_behavior_analysis.mat (video_infoset, frameN).
+2) SLEAP (outside MATLAB): label the .mp4 files; this writes a keypoint .csv per session.
+3) video_behavior_analysis.m, step 3, for each session:
+     a) compute_behavior_states_efficient              -> first classification
+     b) align_video_position_by_trial                  -> corrected video time
+     c) compute_behavior_states_efficient (corrected)  -> final states
+   Then generate_behavior_summary_v2 combines the sessions, and the script saves
+   SessionSummary_behavior_states_efficient.mat.
+
+Inputs (per session): Data_Info (inFolder3 = raw Neuralynx folder), Position_Data_Raw,
+  Position_Data_Maze, the raw VT1.mpg and the SLEAP keypoint .csv files.
+Output: SessionSummary_behavior_states_efficient.mat (all 16 sessions) and
+  video_behavior_analysis.mat.

@@ -1,0 +1,35 @@
+Extended Data Fig. 9 pipeline: awake SWRs vs matched non-SWR periods
+====================================================================
+
+Compares the dorsal hippocampal CSD and LFP around awake SWRs with non-SWR periods
+matched for velocity, theta power and theta phase, and summarizes SWR rates by behavior.
+
+  ExtendedDataFig_9_theta_SWR.m   Stage 1 (per session): CSD, raw LFP and z-scored LFP in
+                                  +-150-sample windows around each ripple (maze and
+                                  sleep); saves fig_ripple_theta_csd_lfp_v2_sync_layer.
+                                  Stage 2: splits ripples into awake theta, awake
+                                  non-theta and sleep (CA1 and CA3), averages them and
+                                  saves fig5_ripple_theta_csd_lfp_mean_v2_sync_layer (in
+                                  session_index_dir).
+  generate_ExtendedDataFig_9.m    Picks a matched non-SWR period for each CA1 ripple,
+                                  builds per-session and combined averages
+                                  (CA1_ripple1_match_sync_layer per session and
+                                  SupFigure_SWR_match_sync_layer, built on the first
+                                  run), and plots the per-session panels (9c) and the
+                                  summary (9a, 9b, 9d).
+
+Inputs: Ripple_Events_PAPER5, ThetaCycle_Decode_Info_dHPC2 (from
+  theta_sequence_ripple_analysis), CSD_LFP_Visualization, HPC_Layer_Channel_LFP,
+  theta_delta_LFP_HPC (from figure_1_spectrum_HPC_layer_trial_sleep),
+  Rem_SW_sleep_analysis_2s (from figure_1_sleep_analysis), ripple_analysis_review_v2<suffix>
+  (from generate_Figure4_cd_ripple), SessionSet16.
+Outputs: the datasets above, ExtendedDataFig_9_csd_lfp_match_16sessions_SWRs.fig,
+  ExtendedDataFig_9_combined_abd.fig, and Source Data ExtendedDataFig_9a.csv to
+  ExtendedDataFig_9d.csv (9c is rat 1149 session 1).
+Requires: Statistics toolbox.
+
+Run (after theta_sequence_ripple_analysis and generate_Figure4_cd_ripple)
+---
+  ExtendedDataFig_9_theta_SWR
+  generate_ExtendedDataFig_9
+  source_data_bundle('ED9')   % Source_Data_Extended_Data_Figure_9.xlsx

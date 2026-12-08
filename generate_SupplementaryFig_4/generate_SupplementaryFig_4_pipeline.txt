@@ -1,0 +1,26 @@
+Supplementary Fig. 4 pipeline: place-field properties by movement speed
+=======================================================================
+
+Compares place-field properties between movement (>= 10 cm/s, condition 1) and
+low-velocity theta (< 5 cm/s, condition 4) for CA1 and CA3 pyramidal cells and
+interneurons: peak rate, spatial information rate and reward-arm firing variability
+(std/mean), with paired t-tests, plus example spike plots.
+
+  CALCULATE_PLACE_FIELDS_8ARMS_NPX_move_immobile_theta.m
+      2-D firing-rate maps of each unit (2 cm bins, Gaussian smoothing with sigma 2 bins)
+      in 7 speed/state conditions, for all 16 sessions. SWR periods are excluded; theta
+      means inside a theta cycle at velocity < 10 cm/s. Saves
+      Field_Data_move_immobile_theta per session.
+  generate_SupplementaryFig_4.m
+      If its cache SupFigure_6.mat is missing, runs the function above and combines the
+      16 sessions into that cache; then plots and runs the t-tests.
+
+Inputs (per session): Spike_Data_decode_trial_sleepbox, theta_trough_trough_2_v4 (from
+  theta_sequence_ripple_analysis), Ripple_Events_PAPER5, Position_Data_Maze, SessionSet16.
+Outputs: Field_Data_move_immobile_theta (per session), SupFigure_6.mat (in
+  session_index_dir), SupplementaryFig_4_Spatial_info_spikes.fig.
+Requires: Statistics and Image Processing toolboxes.
+
+Run (after theta_sequence_ripple_analysis)
+---
+  generate_SupplementaryFig_4
