@@ -1,0 +1,59 @@
+preprocess_dataset pipeline: regenerating basic datasets
+========================================================
+
+These scripts rebuild some of the basic datasets. The basic datasets are provided with
+the data, so the figures do not need these scripts. Outputs get the suffix _reproduce,
+so the original files are kept.
+
+Ripple_Events_PAPER5 is rebuilt by detect_ripples_paper in
+theta_sequence_ripple_analysis/ (it needs Analyze_Theta_Cycle_Broad from
+analyze_thetacycle). Arm_Visit_Confirmed and HPC_Layer_Channel_LFP have no rebuild
+script.
+
+Scripts (input -> output)
+-------------------------
+Neuralynx_position_pixel_to_cm.m
+    Position_Data_Raw, Data_Info  ->  Position_Data_Maze_reproduce
+    Converts tracker positions from pixels to cm, centered on the maze center, and fills
+    blank ([0 0]) samples. The maze center (poscenter) is picked by eye; if omitted, the
+    position mean is used.
+
+InOutBound_Behavior_Analysis.m
+    Position_Data_Maze, Arm_Visit_Confirmed  ->  InOutBound_Behavior_Analysis_reproduce
+    Splits the trajectory into runs (outbound, reward and inbound for each arm visit,
+    plus the time between runs). Saves pksets (one row per arm visit), pos_behave_marker
+    (run label per frame), inter_run and pkwander.
+
+generate_new_reward_center_in_out.m
+    InOutBound_Behavior_Analysis_reproduce, Position_Data_Maze
+                                   ->  new_reward_center_in_out_reproduce
+    Labels each frame by distance to the maze center (reward > 70 cm, center <= 30 cm,
+    otherwise inbound or outbound). pksets and inter_run are passed through.
+
+generate_CSD_LFP_Visualization.m
+    LFP_CSD  ->  CSD_LFP_Visualization_reproduce
+    5-100 Hz band-pass (LFPfilt) of each channel, then a 5-point CSD across the dorsal
+    hippocampal channels (CSDall, channels, lfp, lfptime).
+
+HPC_Layer_Channel_LFP (provided, no script)
+-------------------------------------------
+    HPC_Layer_Channel     11 x 3    channel table: 7 dorsal and 4 ventral layers,
+                                    superficial to deep (names:
+                                    hpc_layer_labels('probe11'))
+    LFP_HPC               time x 11 one LFP trace per layer (column i = row i of
+                                    HPC_Layer_Channel)
+    dHPC_layer7channel3   7 x 3     the 7 dorsal rows; scripts that need a 4th column
+                                    (row index into the CSD_LFP_Visualization channels)
+                                    compute it
+    vHPC_layer            struct    ventral channels: vCA1, MoDG1, DG_Unit, vCA3
+    lfptime               time x 4
+    LFP_Frequency         scalar    LFP sampling rate
+
+Run
+---
+Order: Neuralynx_position_pixel_to_cm -> InOutBound_Behavior_Analysis ->
+generate_new_reward_center_in_out. generate_CSD_LFP_Visualization is independent.
+Neuralynx_position_pixel_to_cm takes a session folder and InOutBound_Behavior_Analysis
+a session index (e.g. InOutBound_Behavior_Analysis(1)); the other two loop over all 16
+sessions.
+Requires: Signal Processing and Statistics toolboxes.
