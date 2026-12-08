@@ -57,20 +57,7 @@ behavior states, built by `Behavior_classification_video/`).
 
 **Session index.** Scripts find the session data through `SessionSet16.mat` (in
 `setup_paths().session_index_dir`), a 1×16 cell array of paths to the session folders. The
-session index `in` (1–16) used in the scripts is the position in this array. The 16 sessions are
-2 recording days from each of 8 rats, four female (marked `_F`) and four male:
-
-| `in`   | Animal   | Days       |
-| ------ | -------- | ---------- |
-| 1, 2   | `1149_F` | day4, day5 |
-| 3, 4   | `1151_F` | day3, day6 |
-| 5, 6   | `1153_F` | day5, day7 |
-| 7, 8   | `1155_F` | day3, day4 |
-| 9, 10  | `1150_`  | day3, day6 |
-| 11, 12 | `1143_`  | day4, day6 |
-| 13, 14 | `1141_`  | day2, day5 |
-| 15, 16 | `1142_`  | day3, day6 |
-
+session index `in` (1–16) used in the scripts is the position in this array. 
 Each entry is that session's analysis folder, e.g. `<your-data-root>/1141_/day2/Analysis`.
 
 ## Repository structure
