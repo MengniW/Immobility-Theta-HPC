@@ -3,7 +3,7 @@
 MATLAB code for
 
 > Wang, M., Yuan, L., Leutgeb, S. & Leutgeb, J. K. Mental exploration of future choices during
-> immobility theta oscillations. _Nature Neuroscience_ (2026).
+> immobility theta oscillations. _Nature Neuroscience_ (2027).
 > https://doi.org/10.1038/s41593-026-02563-y
 
 The code reproduces the paper's figures and their Source Data from per-session basic datasets,
@@ -191,6 +191,10 @@ AI was used for code organization, annotation, review, and edit.
 
 ## Citation & license
 
-If you use this code, please cite the paper above; `CITATION.cff` holds the same reference in
-machine-readable form. The code is released under the MIT license (`LICENSE`); included third-party
-code keeps its own terms (`THIRD_PARTY_NOTICES.md`).
+If you use this code, please cite the paper above:
+
+- DOI: [10.1038/s41593-026-02563-y](https://doi.org/10.1038/s41593-026-02563-y)
+- Article: https://www.nature.com/articles/s41593-026-02563-y
+
+`CITATION.cff` holds the same reference in machine-readable form. The code is released under the
+MIT license (`LICENSE`); included third-party code keeps its own terms (`THIRD_PARTY_NOTICES.md`).
